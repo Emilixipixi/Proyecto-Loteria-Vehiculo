@@ -37,7 +37,7 @@ export function PaginaSorteosAdmin() {
     {
       header: '',
       renderizador: (s) => (
-        <div className="flex elementos-center gap-1.5">
+        <div className="flex items-center gap-1.5">
           <button onClick={() => mostrarNotificacion('info', `Editando ${s.nombre}`)} className="rounded-full p-2 text-white/50 hover:bg-white/10 hover:text-white"><Pencil size={14} /></button>
           {s.estado !== 'finalizado' && (
             <button onClick={() => mostrarNotificacion('success', 'Sorteo publicado')} className="rounded-full p-2 text-white/50 hover:bg-white/10 hover:text-white"><Play size={14} /></button>
@@ -55,7 +55,7 @@ export function PaginaSorteosAdmin() {
       <BarraFiltros busqueda={busqueda} alCambiarBusqueda={setSearch} />
       <Tabla columnas={columnas} data={filtrados} extractorClave={(s) => s.id} />
 
-      <div className="mt-6 flex elementos-center gap-2 text-sm text-white/40">
+      <div className="mt-6 flex items-center gap-2 text-sm text-white/40">
         <History size={15} /> Mostrando historial completo de {formatearNumero(historial.length)} sorteos
       </div>
 

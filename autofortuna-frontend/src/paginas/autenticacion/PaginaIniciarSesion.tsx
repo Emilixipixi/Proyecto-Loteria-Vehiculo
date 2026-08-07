@@ -50,8 +50,8 @@ export function PaginaIniciarSesion() {
         />
         <CampoTexto label="Contraseña" type="password" placeholder="••••••••" required />
 
-        <div className="flex elementos-center justify-between text-sm">
-          <label className="flex elementos-center gap-2 text-white/60">
+        <div className="flex items-center justify-between text-sm">
+          <label className="flex items-center gap-2 text-white/60">
             <input type="checkbox" checked={recordar} onChange={(e) => setRecordar(e.target.checked)} className="accent-[var(--color-dorado)]" />
             Recordar sesión
           </label>
@@ -64,14 +64,14 @@ export function PaginaIniciarSesion() {
       </form>
 
       <div className="mt-6 rounded-[var(--radius-af-sm)] border border-white/10 bg-[var(--color-negro-soft)] p-4">
-        <div className="flex elementos-center gap-1.5 text-xs font-semibold text-[var(--color-dorado)] mb-2.5">
+        <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--color-dorado)] mb-2.5">
           <Info size={13} /> Cuentas de prueba (mock, sin contraseña real)
         </div>
         <div className="flex flex-col gap-2">
           <button
             type="button"
             onClick={() => autocompletar('diego.paredes@example.com')}
-            className="flex elementos-center justify-between rounded-md px-2.5 py-1.5 text-left text-xs text-white/60 hover:bg-white/5 hover:text-white transition-colors"
+            className="flex items-center justify-between rounded-md px-2.5 py-1.5 text-left text-xs text-white/60 hover:bg-white/5 hover:text-white transition-colors"
           >
             <span>Administrador — diego.paredes@example.com</span>
             <span className="text-[var(--color-dorado)]">Usar</span>
@@ -79,7 +79,7 @@ export function PaginaIniciarSesion() {
           <button
             type="button"
             onClick={() => autocompletar('emilio.morales@example.com')}
-            className="flex elementos-center justify-between rounded-md px-2.5 py-1.5 text-left text-xs text-white/60 hover:bg-white/5 hover:text-white transition-colors"
+            className="flex items-center justify-between rounded-md px-2.5 py-1.5 text-left text-xs text-white/60 hover:bg-white/5 hover:text-white transition-colors"
           >
             <span>Usuario — emilio.morales@example.com</span>
             <span className="text-[var(--color-dorado)]">Usar</span>

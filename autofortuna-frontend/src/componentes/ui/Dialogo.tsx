@@ -15,7 +15,7 @@ interface PropiedadesDialogo {
 export function Dialogo({ abierto, alCerrar, alConfirmar, titulo, descripcion, etiquetaConfirmar = 'Confirmar', peligro }: PropiedadesDialogo) {
   return (
     <VentanaModal abierto={abierto} alCerrar={alCerrar} size="sm">
-      <div className="flex flex-col elementos-center text-center gap-3 py-2">
+      <div className="flex flex-col items-center text-center gap-3 py-2">
         {peligro && (
           <div className="rounded-full bg-[var(--color-rojo)]/15 p-3">
             <AlertTriangle size={22} className="text-[var(--color-rojo)]" />

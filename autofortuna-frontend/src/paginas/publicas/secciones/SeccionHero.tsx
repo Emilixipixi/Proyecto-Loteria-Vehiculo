@@ -12,9 +12,9 @@ export function SeccionHero() {
   return (
     <section className="relative overflow-hidden">
       <div className="pointer-events-none absolute -top-32 right-0 h-[500px] w-[500px] rounded-full bg-[var(--color-dorado)]/10 blur-[120px]" />
-      <div className="mx-auto grid max-w-7xl grid-cols-1 elementos-center gap-12 px-5 py-14 lg:grid-cols-2 lg:px-8 lg:py-20">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 py-14 lg:grid-cols-2 lg:px-8 lg:py-20">
         <div className="animate-fade-up">
-          <span className="inline-flex elementos-center gap-2 rounded-full border border-[var(--color-dorado)]/30 bg-[var(--color-dorado)]/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-[var(--color-dorado)]">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-dorado)]/30 bg-[var(--color-dorado)]/10 px-4 py-1.5 text-xs font-semibold tracking-wide text-[var(--color-dorado)]">
             <Gauge size={13} /> SORTEO NACIONAL EN VIVO
           </span>
           <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.08] text-white sm:text-5xl lg:text-[3.4rem]">
@@ -59,7 +59,7 @@ export function SeccionHero() {
             <div className="ticket-notch left" />
             <div className="ticket-notch right" />
             <div className="border-t-2 border-dashed border-white/10 p-6">
-              <div className="flex elementos-center justify-between mb-3">
+              <div className="flex items-center justify-between mb-3">
                 <div>
                   <div className="text-xs text-white/40">Valor comercial</div>
                   <div className="font-display text-xl font-bold text-white">

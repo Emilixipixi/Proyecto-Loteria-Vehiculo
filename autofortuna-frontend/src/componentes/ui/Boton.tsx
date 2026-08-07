@@ -42,7 +42,7 @@ export function Boton({
   return (
     <button
       className={clsx(
-        'inline-flex elementos-center justify-center rounded-full font-semibold font-body transition-all duration-200 active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none',
+        'inline-flex items-center justify-center rounded-full font-semibold font-body transition-all duration-200 active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none',
         variantClasses[variante],
         sizeClasses[size],
         anchoCompleto && 'w-full',

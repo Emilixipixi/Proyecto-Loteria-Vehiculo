@@ -10,7 +10,7 @@ export function BarraProgreso({ value, max, label }: PropiedadesBarraProgreso) {
   return (
     <div className="w-full">
       {label && (
-        <div className="mb-2 flex elementos-center justify-between text-sm">
+        <div className="mb-2 flex items-center justify-between text-sm">
           <span className="text-white/60">{label}</span>
           <span className="font-mono-num font-semibold text-[var(--color-dorado)]">{pct}%</span>
         </div>

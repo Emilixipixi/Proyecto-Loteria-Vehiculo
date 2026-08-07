@@ -33,13 +33,13 @@ export function PaginaPanelCuenta() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <Tarjeta className="lg:col-span-2">
-          <div className="mb-4 flex elementos-center justify-between">
+          <div className="mb-4 flex items-center justify-between">
             <h3 className="font-display font-semibold text-white">Últimos boletos</h3>
             <Link to={RUTAS.cuentaBoletos} className="text-sm text-[var(--color-dorado)] hover:underline">Ver todos</Link>
           </div>
           <div className="flex flex-col gap-3">
             {ultimosBoletos.map((b) => (
-              <div key={b.id} className="flex elementos-center justify-between rounded-[var(--radius-af-sm)] border border-white/[0.06] px-4 py-3">
+              <div key={b.id} className="flex items-center justify-between rounded-[var(--radius-af-sm)] border border-white/[0.06] px-4 py-3">
                 <div>
                   <div className="font-mono-num text-sm font-semibold text-white">{b.numero}</div>
                   <div className="text-xs text-white/40">{formatearFecha(b.fecha)}</div>

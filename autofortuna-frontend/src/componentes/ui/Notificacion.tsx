@@ -37,7 +37,7 @@ export function ProveedorNotificaciones({ children }: { children: ReactNode }) {
             return (
               <div
                 key={t.id}
-                className={`flex elementos-center gap-2.5 rounded-[var(--radius-af-sm)] border bg-[var(--color-negro-card)] px-4 py-3 shadow-xl animate-fade-up min-w-[260px] ${colors[t.type]}`}
+                className={`flex items-center gap-2.5 rounded-[var(--radius-af-sm)] border bg-[var(--color-negro-card)] px-4 py-3 shadow-xl animate-fade-up min-w-[260px] ${colors[t.type]}`}
               >
                 <Icono size={18} />
                 <span className="text-sm text-white">{t.message}</span>

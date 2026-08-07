@@ -17,7 +17,7 @@ export function SeccionPremio() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:elementos-center">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center">
           <div className="relative">
             <div className="ticket-shape overflow-hidden border border-white/10">
               <img src={vehiculoPrincipal.imagenes[index]} alt={vehiculoPrincipal.modelo} className="h-[340px] w-full object-cover sm:h-[420px]" />
@@ -73,7 +73,7 @@ export function SeccionPremio() {
             <h4 className="font-display text-sm font-semibold text-white mb-3">Características</h4>
             <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {vehiculoPrincipal.caracteristicas.map((c) => (
-                <li key={c} className="flex elementos-center gap-2 text-sm text-white/60">
+                <li key={c} className="flex items-center gap-2 text-sm text-white/60">
                   <CheckCircle2 size={15} className="text-[var(--color-verde)] shrink-0" /> {c}
                 </li>
               ))}

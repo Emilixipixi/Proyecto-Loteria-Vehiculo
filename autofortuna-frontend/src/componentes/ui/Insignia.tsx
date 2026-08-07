@@ -13,7 +13,7 @@ const tonos: Record<Tono, string> = {
 
 export function Insignia({ tono = 'gris', children }: { tono?: Tono; children: ReactNode }) {
   return (
-    <span className={clsx('inline-flex elementos-center rounded-full border px-2.5 py-1 text-xs font-medium font-mono-num', tonos[tono])}>
+    <span className={clsx('inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium font-mono-num', tonos[tono])}>
       {children}
     </span>
   );

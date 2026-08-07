@@ -33,7 +33,7 @@ export function SeccionCompra() {
             className={`ticket-shape relative flex flex-col ${pkg.destacado ? 'border-[var(--color-dorado)]/50 ring-1 ring-[var(--color-dorado)]/30' : ''}`}
           >
             {pkg.etiqueta && (
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[var(--color-dorado)] px-3 py-1 text-[11px] font-semibold text-[var(--color-negro)] flex elementos-center gap-1">
+              <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[var(--color-dorado)] px-3 py-1 text-[11px] font-semibold text-[var(--color-negro)] flex items-center gap-1">
                 <Sparkles size={11} /> {pkg.etiqueta}
               </span>
             )}
@@ -41,12 +41,12 @@ export function SeccionCompra() {
             <div className="ticket-notch right" />
             <div className="text-center py-2">
               <div className="font-display font-mono-num text-3xl font-extrabold text-white">${pkg.precio}</div>
-              <div className="mt-1.5 flex elementos-center justify-center gap-1.5 text-sm text-white/50">
+              <div className="mt-1.5 flex items-center justify-center gap-1.5 text-sm text-white/50">
                 <Ticket size={14} className="text-[var(--color-dorado)]" />
                 {pkg.boletos} boleto{pkg.boletos > 1 ? 's' : ''}
               </div>
               {pkg.boletosGratis > 0 && (
-                <div className="mt-1 flex elementos-center justify-center gap-1 text-xs text-[#5fbf65]">
+                <div className="mt-1 flex items-center justify-center gap-1 text-xs text-[#5fbf65]">
                   <Gift size={12} /> +{pkg.boletosGratis} gratis
                 </div>
               )}
@@ -63,7 +63,7 @@ export function SeccionCompra() {
           <div className="ticket-notch left" />
           <div className="ticket-notch right" />
           <div className="text-center py-1">
-            <div className="mb-2 inline-flex elementos-center gap-1.5 rounded-full bg-[var(--color-azul)]/12 px-3 py-1 text-[11px] font-semibold text-[#5b9ce6]">
+            <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[var(--color-azul)]/12 px-3 py-1 text-[11px] font-semibold text-[#5b9ce6]">
               Monto personalizado
             </div>
             <input
@@ -81,7 +81,7 @@ export function SeccionCompra() {
                 {resultado.gratis > 0 && <span className="text-[#5fbf65]"> · +{resultado.gratis} gratis</span>}
               </div>
             ) : monto ? (
-              <div className="mt-1.5 flex elementos-center justify-center gap-1 text-xs text-[var(--color-rojo)]">
+              <div className="mt-1.5 flex items-center justify-center gap-1 text-xs text-[var(--color-rojo)]">
                 <AlertCircle size={12} /> Ingresa un múltiplo de $5
               </div>
             ) : (

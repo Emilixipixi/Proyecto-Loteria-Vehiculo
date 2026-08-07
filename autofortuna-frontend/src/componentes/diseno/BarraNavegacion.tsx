@@ -14,7 +14,7 @@ const links = [
 
 export function BarraNavegacion() {
   const [scrolled, setScrolled] = useState(false);
-  const [abierto, setOpen] = useState(false);
+  const [abierto, setAbierto] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -28,9 +28,9 @@ export function BarraNavegacion() {
         scrolled ? 'bg-[var(--color-negro)]/90 backdrop-blur-lg border-b border-white/10' : 'bg-transparent'
       }`}
     >
-      <div className="mx-auto flex max-w-7xl elementos-center justify-between px-5 py-4 lg:px-8">
-        <Link to={RUTAS.home} className="flex elementos-center gap-2">
-          <div className="flex h-9 w-9 elementos-center justify-center rounded-full bg-[var(--color-dorado)]">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+        <Link to={RUTAS.home} className="flex items-center gap-2">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-dorado)]">
             <Trophy size={18} className="text-[var(--color-negro)]" />
           </div>
           <span className="font-display text-lg font-bold tracking-tight text-white">
@@ -38,7 +38,7 @@ export function BarraNavegacion() {
           </span>
         </Link>
 
-        <nav className="hidden elementos-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-7 lg:flex">
           {links.map((l) => (
             <a key={l.label} href={l.to} className="text-sm font-medium text-white/70 transition-colors hover:text-[var(--color-dorado)]">
               {l.label}
@@ -46,7 +46,7 @@ export function BarraNavegacion() {
           ))}
         </nav>
 
-        <div className="hidden elementos-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 lg:flex">
           <NavLink to={RUTAS.login} className="text-sm font-medium text-white/80 hover:text-white">Iniciar sesión</NavLink>
           <Boton size="sm" variante="secondary" onClick={() => (window.location.href = RUTAS.registro)}>
             Registrarse
@@ -54,7 +54,7 @@ export function BarraNavegacion() {
           <Boton size="sm" onClick={() => (window.location.href = RUTAS.comprar)}>Comprar boletos</Boton>
         </div>
 
-        <button className="lg:hidden text-white" onClick={() => setOpen(!abierto)} aria-label="Menú">
+        <button className="lg:hidden text-white" onClick={() => setAbierto(!abierto)} aria-label="Menú">
           {abierto ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
@@ -62,7 +62,7 @@ export function BarraNavegacion() {
       {abierto && (
         <div className="lg:hidden border-t border-white/10 bg-[var(--color-negro)] px-5 py-5 flex flex-col gap-4">
           {links.map((l) => (
-            <a key={l.label} href={l.to} onClick={() => setOpen(false)} className="text-sm font-medium text-white/80">
+            <a key={l.label} href={l.to} onClick={() => setAbierto(false)} className="text-sm font-medium text-white/80">
               {l.label}
             </a>
           ))}

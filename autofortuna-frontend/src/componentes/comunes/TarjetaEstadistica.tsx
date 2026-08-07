@@ -13,7 +13,7 @@ interface PropiedadesTarjetaEstadistica {
 export function TarjetaEstadistica({ label, value, icono: Icono, tendencia, tendenciaPositiva }: PropiedadesTarjetaEstadistica) {
   return (
     <Tarjeta interactiva className="flex flex-col gap-3">
-      <div className="flex elementos-center justify-between">
+      <div className="flex items-center justify-between">
         <span className="text-sm text-white/50">{label}</span>
         <div className="rounded-full bg-[var(--color-dorado)]/12 p-2 text-[var(--color-dorado)]">
           <Icono size={16} />

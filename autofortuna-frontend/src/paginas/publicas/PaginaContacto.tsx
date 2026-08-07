@@ -25,21 +25,21 @@ export function PaginaContacto() {
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-5">
         <div className="lg:col-span-2 flex flex-col gap-4">
-          <Tarjeta className="flex elementos-center gap-4">
+          <Tarjeta className="flex items-center gap-4">
             <div className="rounded-full bg-[var(--color-dorado)]/12 p-3 text-[var(--color-dorado)]"><Mail size={18} /></div>
             <div>
               <div className="text-xs text-white/40">Correo</div>
               <div className="text-sm font-medium text-white">soporte@autofortuna.ec</div>
             </div>
           </Tarjeta>
-          <Tarjeta className="flex elementos-center gap-4">
+          <Tarjeta className="flex items-center gap-4">
             <div className="rounded-full bg-[var(--color-dorado)]/12 p-3 text-[var(--color-dorado)]"><Phone size={18} /></div>
             <div>
               <div className="text-xs text-white/40">Teléfono</div>
               <div className="text-sm font-medium text-white">+593 99 123 4567</div>
             </div>
           </Tarjeta>
-          <Tarjeta className="flex elementos-center gap-4">
+          <Tarjeta className="flex items-center gap-4">
             <div className="rounded-full bg-[var(--color-dorado)]/12 p-3 text-[var(--color-dorado)]"><MapPin size={18} /></div>
             <div>
               <div className="text-xs text-white/40">Oficina</div>

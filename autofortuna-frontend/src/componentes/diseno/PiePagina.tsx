@@ -8,8 +8,8 @@ export function PiePagina() {
       <div className="mx-auto max-w-7xl px-5 py-14 lg:px-8">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <div className="flex elementos-center gap-2">
-              <div className="flex h-9 w-9 elementos-center justify-center rounded-full bg-[var(--color-dorado)]">
+            <div className="flex items-center gap-2">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-dorado)]">
                 <Trophy size={18} className="text-[var(--color-negro)]" />
               </div>
               <span className="font-display text-lg font-bold text-white">Auto<span className="text-[var(--color-dorado)]">Fortuna</span></span>
@@ -17,7 +17,7 @@ export function PiePagina() {
             <p className="mt-4 text-sm text-white/50 leading-relaxed">
               Sorteos nacionales de vehículos 100% transparentes, verificados y transmitidos en vivo.
             </p>
-            <div className="mt-5 flex elementos-center gap-1.5 text-xs text-white/40">
+            <div className="mt-5 flex items-center gap-1.5 text-xs text-white/40">
               <ShieldCheck size={14} className="text-[var(--color-dorado)]" /> Plataforma verificada
             </div>
           </div>
@@ -46,7 +46,7 @@ export function PiePagina() {
             <h5 className="font-display text-sm font-semibold text-white mb-4">Síguenos</h5>
             <div className="flex gap-2.5">
               {[AtSign, Camera, MessageCircle, Video].map((Icono, i) => (
-                <a key={i} href="#" className="flex h-9 w-9 elementos-center justify-center rounded-full bg-white/5 text-white/60 transition-colors hover:bg-[var(--color-dorado)] hover:text-[var(--color-negro)]">
+                <a key={i} href="#" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-white/60 transition-colors hover:bg-[var(--color-dorado)] hover:text-[var(--color-negro)]">
                   <Icono size={16} />
                 </a>
               ))}
@@ -54,7 +54,7 @@ export function PiePagina() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col elementos-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/35 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/35 sm:flex-row">
           <span>© 2026 AutoFortuna. Todos los derechos reservados.</span>
           <span>Quito, Ecuador · Sorteo verificado ante notario público</span>
         </div>

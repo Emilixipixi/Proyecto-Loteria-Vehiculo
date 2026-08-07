@@ -69,7 +69,7 @@ export function PaginaReportesAdmin() {
           </ResponsiveContainer>
           <div className="flex flex-col gap-2 mt-2">
             {distribucionPago.map((d, i) => (
-              <div key={d.name} className="flex elementos-center gap-2 text-xs text-white/60">
+              <div key={d.name} className="flex items-center gap-2 text-xs text-white/60">
                 <span className="h-2.5 w-2.5 rounded-full" style={{ background: COLORS[i] }} /> {d.name} — {d.value}%
               </div>
             ))}

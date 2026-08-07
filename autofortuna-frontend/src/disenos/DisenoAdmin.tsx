@@ -16,9 +16,9 @@ const elementos = [
 
 export function DisenoAdmin() {
   return (
-    <div className="flex min-h-screen bg-[var(--color-negro)]">
+    <div className="flex min-h-screen flex-col bg-[var(--color-negro)] lg:flex-row">
       <BarraLateral elementos={elementos} />
-      <div className="flex-1 px-5 py-8 lg:px-10">
+      <div className="flex-1 px-5 py-6 sm:py-8 lg:px-10">
         <Outlet />
       </div>
     </div>

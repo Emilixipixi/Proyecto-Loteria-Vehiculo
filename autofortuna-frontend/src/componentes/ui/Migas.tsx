@@ -5,9 +5,9 @@ interface Miga { label: string; to?: string; }
 
 export function Migas({ elementos }: { elementos: Miga[] }) {
   return (
-    <nav className="flex elementos-center gap-1.5 text-sm text-white/40">
+    <nav className="flex items-center gap-1.5 text-sm text-white/40">
       {elementos.map((item, i) => (
-        <span key={i} className="flex elementos-center gap-1.5">
+        <span key={i} className="flex items-center gap-1.5">
           {item.to ? (
             <Link to={item.to} className="hover:text-[var(--color-dorado)] transition-colors">{item.label}</Link>
           ) : (

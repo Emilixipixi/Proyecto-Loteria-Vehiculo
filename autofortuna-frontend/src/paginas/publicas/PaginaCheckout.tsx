@@ -39,7 +39,7 @@ export function PaginaCheckout() {
 
   if (completado) {
     return (
-      <div className="mx-auto flex max-w-lg flex-col elementos-center px-5 py-24 text-center">
+      <div className="mx-auto flex max-w-lg flex-col items-center px-5 py-24 text-center">
         <div className="rounded-full bg-[var(--color-verde)]/15 p-4">
           <CheckCircle2 size={34} className="text-[#5fbf65]" />
         </div>
@@ -75,7 +75,7 @@ export function PaginaCheckout() {
                   key={m.id}
                   onClick={() => setMetodo(m.id)}
                   className={clsx(
-                    'flex flex-col elementos-center gap-2 rounded-[var(--radius-af-sm)] border px-4 py-4 text-sm transition-colors',
+                    'flex flex-col items-center gap-2 rounded-[var(--radius-af-sm)] border px-4 py-4 text-sm transition-colors',
                     metodo === m.id ? 'border-[var(--color-dorado)] bg-[var(--color-dorado)]/8 text-[var(--color-dorado)]' : 'border-white/10 text-white/60 hover:border-white/25'
                   )}
                 >
@@ -101,7 +101,7 @@ export function PaginaCheckout() {
             )}
           </Tarjeta>
 
-          <div className="flex elementos-center gap-2 text-xs text-white/40">
+          <div className="flex items-center gap-2 text-xs text-white/40">
             <ShieldCheck size={14} className="text-[var(--color-dorado)]" />
             Esta es una interfaz de demostración — no se procesan pagos reales.
           </div>
@@ -114,7 +114,7 @@ export function PaginaCheckout() {
         <div className="lg:col-span-2">
           <Tarjeta className="sticky top-24">
             <h3 className="font-display font-semibold text-white mb-4">Resumen de compra</h3>
-            <div className="flex elementos-center gap-3 rounded-[var(--radius-af-sm)] bg-[var(--color-negro-soft)] p-3.5 mb-4">
+            <div className="flex items-center gap-3 rounded-[var(--radius-af-sm)] bg-[var(--color-negro-soft)] p-3.5 mb-4">
               <div className="rounded-full bg-[var(--color-dorado)]/12 p-2 text-[var(--color-dorado)]"><Ticket size={16} /></div>
               <div>
                 <div className="text-sm font-medium text-white">{state.boletos} boletos</div>

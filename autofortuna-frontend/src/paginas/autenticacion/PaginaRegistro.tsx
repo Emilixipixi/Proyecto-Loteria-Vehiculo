@@ -54,7 +54,7 @@ export function PaginaRegistro() {
           <CampoTexto label="Confirmar contraseña" name="confirmar" type="password" placeholder="••••••••" required error={errorPassword} />
         </div>
 
-        <label className="flex elementos-start gap-2.5 text-sm text-white/60">
+        <label className="flex items-start gap-2.5 text-sm text-white/60">
           <input type="checkbox" checked={aceptaTerminos} onChange={(e) => setAceptaTerminos(e.target.checked)} required className="mt-0.5 accent-[var(--color-dorado)]" />
           Acepto los <span className="text-[var(--color-dorado)]">términos y condiciones</span> y la política de privacidad.
         </label>

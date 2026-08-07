@@ -17,8 +17,8 @@ interface PropiedadesBarraFiltros {
 
 export function BarraFiltros({ busqueda, alCambiarBusqueda, filtros = [] }: PropiedadesBarraFiltros) {
   return (
-    <div className="mb-5 flex flex-col gap-3 rounded-[var(--radius-af-md)] border border-white/[0.06] bg-[var(--color-negro-card)] p-4 sm:flex-row sm:elementos-center sm:flex-wrap">
-      <div className="flex elementos-center gap-2 text-white/40">
+    <div className="mb-5 flex flex-col gap-3 rounded-[var(--radius-af-md)] border border-white/[0.06] bg-[var(--color-negro-card)] p-4 sm:flex-row sm:items-center sm:flex-wrap">
+      <div className="flex items-center gap-2 text-white/40">
         <SlidersHorizontal size={16} />
         <span className="text-sm hidden sm:inline">Filtros</span>
       </div>

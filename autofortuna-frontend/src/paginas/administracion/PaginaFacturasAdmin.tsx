@@ -30,7 +30,7 @@ export function PaginaFacturasAdmin() {
     {
       header: '',
       renderizador: (f) => (
-        <div className="flex elementos-center gap-1.5">
+        <div className="flex items-center gap-1.5">
           <button onClick={() => mostrarNotificacion('info', `Descargando ${f.numero}.pdf`)} className="rounded-full p-2 text-white/50 hover:bg-white/10 hover:text-white"><FileDown size={14} /></button>
           <button onClick={() => mostrarNotificacion('info', `Descargando ${f.numero}.xml`)} className="rounded-full p-2 text-white/50 hover:bg-white/10 hover:text-white"><FileCode2 size={14} /></button>
         </div>

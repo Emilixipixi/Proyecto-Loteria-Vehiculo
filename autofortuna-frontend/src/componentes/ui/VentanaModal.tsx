@@ -16,10 +16,10 @@ export function VentanaModal({ abierto, alCerrar, titulo, children, size = 'md' 
   if (!abierto) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex elementos-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm animate-fade-up" onClick={alCerrar} />
       <div className={`relative w-full ${sizes[size]} rounded-[var(--radius-af-lg)] bg-[var(--color-negro-card)] border border-white/10 p-6 shadow-2xl animate-fade-up`}>
-        <div className="mb-4 flex elementos-center justify-between">
+        <div className="mb-4 flex items-center justify-between">
           {titulo && <h3 className="font-display text-lg font-semibold text-white">{titulo}</h3>}
           <button
             onClick={alCerrar}

@@ -27,7 +27,7 @@ export function PaginaPagosAdmin() {
   const columnas: Columna<Pago>[] = [
     { header: 'Usuario', renderizador: (p) => usuarioNombre(p.usuarioId) },
     { header: 'Método', renderizador: (p) => (
-      <span className="flex elementos-center gap-1.5 text-sm">
+      <span className="flex items-center gap-1.5 text-sm">
         {p.metodo === 'deuna' ? <Landmark size={13} /> : <CreditCard size={13} />} {metodoLabel[p.metodo]}
       </span>
     )},

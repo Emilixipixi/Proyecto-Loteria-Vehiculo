@@ -29,7 +29,7 @@ export function PaginaPremiosAdmin() {
           <Tarjeta key={p.id} interactiva relleno="none" className="overflow-hidden">
             <img src={p.imagen} alt={p.nombre} className="h-44 w-full object-cover" />
             <div className="p-4">
-              <div className="flex elementos-center justify-between">
+              <div className="flex items-center justify-between">
                 <h4 className="font-display font-semibold text-white">{p.nombre}</h4>
                 {p.activo && <span className="rounded-full bg-[var(--color-verde)]/15 px-2 py-0.5 text-[10px] font-semibold text-[#5fbf65]">Activo</span>}
               </div>

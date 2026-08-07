@@ -22,7 +22,7 @@ export function SeccionComoFunciona() {
         {pasos.map((p, i) => (
           <Tarjeta key={p.titulo} interactiva className="relative animate-fade-up" style={{ animationDelay: `${i * 0.08}s` } as React.CSSProperties}>
             <span className="font-mono-num text-4xl font-bold text-white/[0.06] absolute top-3 right-4">{String(i + 1).padStart(2, '0')}</span>
-            <div className="mb-4 flex h-11 w-11 elementos-center justify-center rounded-[var(--radius-af-sm)] bg-[var(--color-dorado)]/12 text-[var(--color-dorado)]">
+            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-[var(--radius-af-sm)] bg-[var(--color-dorado)]/12 text-[var(--color-dorado)]">
               <p.icono size={20} />
             </div>
             <h3 className="font-display text-base font-semibold text-white mb-1.5">{p.titulo}</h3>

@@ -11,11 +11,11 @@ interface AuthShellProps {
 
 export function EstructuraAutenticacion({ titulo, subtitle, children }: AuthShellProps) {
   return (
-    <div className="relative flex min-h-screen elementos-center justify-center overflow-hidden bg-[var(--color-negro)] px-5 py-12">
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[var(--color-negro)] px-5 py-12">
       <div className="pointer-events-none absolute -top-32 left-1/2 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-[var(--color-dorado)]/8 blur-[130px]" />
       <div className="relative w-full max-w-md">
-        <Link to={RUTAS.home} className="mb-8 flex elementos-center justify-center gap-2">
-          <div className="flex h-9 w-9 elementos-center justify-center rounded-full bg-[var(--color-dorado)]">
+        <Link to={RUTAS.home} className="mb-8 flex items-center justify-center gap-2">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-dorado)]">
             <Trophy size={18} className="text-[var(--color-negro)]" />
           </div>
           <span className="font-display text-lg font-bold text-white">Auto<span className="text-[var(--color-dorado)]">Fortuna</span></span>

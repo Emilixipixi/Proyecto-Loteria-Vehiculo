@@ -50,7 +50,7 @@ export function PaginaUsuariosAdmin() {
     {
       header: '',
       renderizador: (u) => (
-        <div className="flex elementos-center gap-1.5">
+        <div className="flex items-center gap-1.5">
           <button onClick={() => mostrarNotificacion('info', `Editando a ${u.nombre}`)} className="rounded-full p-2 text-white/50 hover:bg-white/10 hover:text-white"><Pencil size={14} /></button>
           <button onClick={() => toggleEstado(u)} className="rounded-full p-2 text-white/50 hover:bg-white/10 hover:text-white">
             {u.estado === 'bloqueado' ? <Unlock size={14} /> : <Lock size={14} />}

@@ -22,7 +22,7 @@ export function PaginaRecuperarContrasena() {
   return (
     <EstructuraAutenticacion titulo="Recuperar contraseña" subtitle="Te enviaremos un enlace para restablecerla">
       {enviado ? (
-        <div className="flex flex-col elementos-center gap-3 py-4 text-center">
+        <div className="flex flex-col items-center gap-3 py-4 text-center">
           <div className="rounded-full bg-[var(--color-verde)]/15 p-3">
             <MailCheck size={24} className="text-[#5fbf65]" />
           </div>

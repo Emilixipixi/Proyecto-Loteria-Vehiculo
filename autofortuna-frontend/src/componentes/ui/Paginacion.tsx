@@ -12,7 +12,7 @@ export function Paginacion({ page, totalPages, onChange }: PropiedadesPaginacion
   const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
 
   return (
-    <div className="flex elementos-center justify-center gap-1.5">
+    <div className="flex items-center justify-center gap-1.5">
       <button
         onClick={() => onChange(Math.max(1, page - 1))}
         disabled={page === 1}

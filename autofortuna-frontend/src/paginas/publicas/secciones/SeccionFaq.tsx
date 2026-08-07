@@ -20,7 +20,7 @@ export function SeccionFaq() {
               <div key={faq.id} className="rounded-[var(--radius-af-md)] border border-white/[0.08] bg-[var(--color-negro-card)] overflow-hidden">
                 <button
                   onClick={() => setOpenId(isOpen ? null : faq.id)}
-                  className="flex w-full elementos-center justify-between gap-4 px-5 py-4 text-left"
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
                 >
                   <span className="font-medium text-white text-sm">{faq.pregunta}</span>
                   <Plus size={16} className={`shrink-0 text-[var(--color-dorado)] transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`} />
