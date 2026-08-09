@@ -1,6 +1,8 @@
-import { Trophy, AtSign, Camera, MessageCircle, Video, ShieldCheck } from 'lucide-react';
+import { Trophy, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { RUTAS } from '../../constantes/rutas';
+import { REDES_SOCIALES } from '../../constantes/redesSociales';
+import { IconoFacebook, IconoInstagram, IconoTikTok } from '../ui/IconosRedes';
 
 export function PiePagina() {
   return (
@@ -45,11 +47,33 @@ export function PiePagina() {
           <div>
             <h5 className="font-display text-sm font-semibold text-white mb-4">Síguenos</h5>
             <div className="flex gap-2.5">
-              {[AtSign, Camera, MessageCircle, Video].map((Icono, i) => (
-                <a key={i} href="#" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-white/60 transition-colors hover:bg-[var(--color-dorado)] hover:text-[var(--color-negro)]">
-                  <Icono size={16} />
-                </a>
-              ))}
+              <a
+                href={REDES_SOCIALES.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook de AutoFortuna"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-white/60 transition-colors hover:bg-[#1877F2] hover:text-white"
+              >
+                <IconoFacebook size={16} />
+              </a>
+              <a
+                href={REDES_SOCIALES.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram de AutoFortuna"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-white/60 transition-colors hover:bg-gradient-to-tr hover:from-[#f58529] hover:via-[#dd2a7b] hover:to-[#8134af] hover:text-white"
+              >
+                <IconoInstagram size={16} />
+              </a>
+              <a
+                href={REDES_SOCIALES.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok de AutoFortuna"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-white/60 transition-colors hover:bg-black hover:text-[#25F4EE]"
+              >
+                <IconoTikTok size={16} />
+              </a>
             </div>
           </div>
         </div>

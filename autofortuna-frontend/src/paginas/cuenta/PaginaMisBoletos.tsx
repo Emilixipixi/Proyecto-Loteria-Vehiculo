@@ -8,6 +8,7 @@ import { Boton } from '../../componentes/ui/Boton';
 import { Paginacion } from '../../componentes/ui/Paginacion';
 import { boletosSimulados } from '../../datos/datosSimulados';
 import { formatearFecha } from '../../utilidades/formato';
+import { generarPdfBoleto } from '../../utilidades/generarPdf';
 import type { Boleto } from '../../tipos';
 import { useNotificaciones } from '../../componentes/ui/Notificacion';
 
@@ -25,6 +26,11 @@ export function PaginaMisBoletos() {
   );
   const paginados = filtrados.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
+  function descargar(b: Boleto) {
+    generarPdfBoleto(b.numero, b.sorteoNombre, b.fecha, b.estado);
+    mostrarNotificacion('success', `Boleto ${b.numero}.pdf descargado`);
+  }
+
   const columnas: Columna<Boleto>[] = [
     { header: 'Número', renderizador: (b) => <span className="font-mono-num font-medium">{b.numero}</span> },
     { header: 'Sorteo', renderizador: (b) => b.sorteoNombre, className: 'max-w-[220px] truncate' },
@@ -33,7 +39,7 @@ export function PaginaMisBoletos() {
     {
       header: '',
       renderizador: (b) => (
-        <Boton size="sm" variante="ghost" icono={<Download size={14} />} onClick={() => mostrarNotificacion('info', `Descargando boleto ${b.numero}`)}>
+        <Boton size="sm" variante="ghost" icono={<Download size={14} />} onClick={() => descargar(b)}>
           Descargar
         </Boton>
       ),

@@ -13,6 +13,7 @@ import { usuariosSimulados, provinciasEcuador } from '../../datos/datosSimulados
 import { formatearFecha } from '../../utilidades/formato';
 import type { Usuario } from '../../tipos';
 import { useNotificaciones } from '../../componentes/ui/Notificacion';
+import { filtrarSoloLetras, esNombreValido, esCorreoValido } from '../../utilidades/validaciones';
 
 const estadoTone = { activo: 'verde', bloqueado: 'rojo', pendiente: 'azul' } as const;
 
@@ -23,6 +24,29 @@ export function PaginaUsuariosAdmin() {
   const [modalOpen, setModalOpen] = useState(false);
   const [dialogTarget, setDialogTarget] = useState<Usuario | null>(null);
   const { mostrarNotificacion } = useNotificaciones();
+
+  const [nuevoNombre, setNuevoNombre] = useState('');
+  const [nuevoApellido, setNuevoApellido] = useState('');
+  const [nuevoCorreo, setNuevoCorreo] = useState('');
+  const [erroresModal, setErroresModal] = useState<Record<string, string>>({});
+
+  function crearUsuario(e: React.FormEvent) {
+    e.preventDefault();
+    const nuevosErrores: Record<string, string> = {};
+    if (!esNombreValido(nuevoNombre)) nuevosErrores.nombre = 'Solo se permiten letras';
+    if (!esNombreValido(nuevoApellido)) nuevosErrores.apellido = 'Solo se permiten letras';
+    if (!esCorreoValido(nuevoCorreo)) nuevosErrores.correo = 'Ingresa un correo válido (debe contener "@")';
+
+    setErroresModal(nuevosErrores);
+    if (Object.keys(nuevosErrores).length > 0) return;
+
+    setModalOpen(false);
+    setNuevoNombre('');
+    setNuevoApellido('');
+    setNuevoCorreo('');
+    setErroresModal({});
+    mostrarNotificacion('success', 'Usuario creado');
+  }
 
   const filtrados = usuarios.filter(
     (u) => `${u.nombre} ${u.apellido} ${u.correo}`.toLowerCase().includes(busqueda.toLowerCase()) &&
@@ -72,12 +96,24 @@ export function PaginaUsuariosAdmin() {
       <Tabla columnas={columnas} data={filtrados} extractorClave={(u) => u.id} etiquetaVacio="No se encontraron usuarios" />
 
       <VentanaModal abierto={modalOpen} alCerrar={() => setModalOpen(false)} titulo="Crear usuario">
-        <form onSubmit={(e) => { e.preventDefault(); setModalOpen(false); mostrarNotificacion('success', 'Usuario creado'); }} className="flex flex-col gap-4">
+        <form onSubmit={crearUsuario} className="flex flex-col gap-4">
           <div className="grid grid-cols-2 gap-3">
-            <CampoTexto label="Nombre" required />
-            <CampoTexto label="Apellido" required />
+            <CampoTexto
+              label="Nombre" required
+              value={nuevoNombre} onChange={(e) => setNuevoNombre(filtrarSoloLetras(e.target.value))}
+              error={erroresModal.nombre}
+            />
+            <CampoTexto
+              label="Apellido" required
+              value={nuevoApellido} onChange={(e) => setNuevoApellido(filtrarSoloLetras(e.target.value))}
+              error={erroresModal.apellido}
+            />
           </div>
-          <CampoTexto label="Correo" type="email" required />
+          <CampoTexto
+            label="Correo" type="email" required
+            value={nuevoCorreo} onChange={(e) => setNuevoCorreo(e.target.value)}
+            error={erroresModal.correo}
+          />
           <Selector label="Provincia" placeholder="Selecciona" opciones={provinciasEcuador.map((p) => ({ value: p, label: p }))} />
           <Boton type="submit" anchoCompleto>Guardar</Boton>
         </form>

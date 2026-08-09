@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
 import { Tarjeta } from '../../componentes/ui/Tarjeta';
 import { CampoTexto } from '../../componentes/ui/CampoTexto';
@@ -5,12 +6,24 @@ import { Boton } from '../../componentes/ui/Boton';
 import { Migas } from '../../componentes/ui/Migas';
 import { useNotificaciones } from '../../componentes/ui/Notificacion';
 import { RUTAS } from '../../constantes/rutas';
+import { filtrarSoloLetras, esNombreValido, esCorreoValido } from '../../utilidades/validaciones';
 
 export function PaginaContacto() {
   const { mostrarNotificacion } = useNotificaciones();
+  const [nombre, setNombre] = useState('');
+  const [correo, setCorreo] = useState('');
+  const [errores, setErrores] = useState<Record<string, string>>({});
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+
+    const nuevosErrores: Record<string, string> = {};
+    if (!esNombreValido(nombre)) nuevosErrores.nombre = 'Solo se permiten letras';
+    if (!esCorreoValido(correo)) nuevosErrores.correo = 'Ingresa un correo válido (debe contener "@")';
+
+    setErrores(nuevosErrores);
+    if (Object.keys(nuevosErrores).length > 0) return;
+
     mostrarNotificacion('success', 'Mensaje enviado. Te responderemos pronto.');
   }
 
@@ -58,8 +71,16 @@ export function PaginaContacto() {
         <Tarjeta className="lg:col-span-3">
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <CampoTexto label="Nombre" placeholder="Tu nombre" required />
-              <CampoTexto label="Correo" type="email" placeholder="tu@correo.com" required />
+              <CampoTexto
+                label="Nombre" placeholder="Tu nombre" required
+                value={nombre} onChange={(e) => setNombre(filtrarSoloLetras(e.target.value))}
+                error={errores.nombre}
+              />
+              <CampoTexto
+                label="Correo" type="email" placeholder="tu@correo.com" required
+                value={correo} onChange={(e) => setCorreo(e.target.value)}
+                error={errores.correo}
+              />
             </div>
             <CampoTexto label="Asunto" placeholder="¿En qué podemos ayudarte?" required />
             <div className="flex flex-col gap-1.5">

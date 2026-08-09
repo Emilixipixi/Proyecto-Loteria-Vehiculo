@@ -5,6 +5,7 @@ import { Boton } from '../../componentes/ui/Boton';
 import { Selector } from '../../componentes/ui/Selector';
 import { reporteMensualSimulado, provinciasEcuador } from '../../datos/datosSimulados';
 import { formatearMoneda } from '../../utilidades/formato';
+import { generarExcelReporte } from '../../utilidades/generarExcel';
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, PieChart, Pie, Cell } from 'recharts';
 import { useNotificaciones } from '../../componentes/ui/Notificacion';
 
@@ -19,12 +20,17 @@ export function PaginaReportesAdmin() {
   const { mostrarNotificacion } = useNotificaciones();
   const totalVentas = reporteMensualSimulado.reduce((sum, r) => sum + r.ventas, 0);
 
+  function exportar() {
+    generarExcelReporte(reporteMensualSimulado);
+    mostrarNotificacion('success', 'Reporte exportado como Excel');
+  }
+
   return (
     <div>
       <EncabezadoPagina
         titulo="Reportes"
         descripcion={`Ventas totales del periodo: ${formatearMoneda(totalVentas)}`}
-        accion={<Boton icono={<Download size={15} />} onClick={() => mostrarNotificacion('success', 'Reporte exportado como PDF')}>Exportar</Boton>}
+        accion={<Boton icono={<Download size={15} />} onClick={exportar}>Exportar Excel</Boton>}
       />
 
       <div className="mb-5 flex flex-wrap gap-3">

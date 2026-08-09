@@ -5,8 +5,9 @@ import { BarraFiltros } from '../../componentes/comunes/BarraFiltros';
 import { Tabla, type Columna } from '../../componentes/ui/Tabla';
 import { Insignia } from '../../componentes/ui/Insignia';
 import { Boton } from '../../componentes/ui/Boton';
-import { facturasSimuladas } from '../../datos/datosSimulados';
+import { facturasSimuladas, usuariosSimulados } from '../../datos/datosSimulados';
 import { formatearMoneda, formatearFecha } from '../../utilidades/formato';
+import { generarPdfFactura } from '../../utilidades/generarPdf';
 import type { Factura } from '../../tipos';
 import { useNotificaciones } from '../../componentes/ui/Notificacion';
 
@@ -18,6 +19,12 @@ export function PaginaMisFacturas() {
 
   const filtradas = facturasSimuladas.filter((f) => f.numero.toLowerCase().includes(busqueda.toLowerCase()));
 
+  function descargar(factura: Factura) {
+    const usuario = usuariosSimulados.find((u) => u.id === factura.usuarioId);
+    generarPdfFactura(factura, usuario);
+    mostrarNotificacion('success', `${factura.numero}.pdf descargado`);
+  }
+
   const columnas: Columna<Factura>[] = [
     { header: 'Número', renderizador: (f) => <span className="font-mono-num font-medium">{f.numero}</span> },
     { header: 'Fecha', renderizador: (f) => formatearFecha(f.fecha) },
@@ -26,7 +33,7 @@ export function PaginaMisFacturas() {
     {
       header: '',
       renderizador: (f) => (
-        <Boton size="sm" variante="ghost" icono={<FileDown size={14} />} onClick={() => mostrarNotificacion('info', `Descargando ${f.numero}.pdf`)}>
+        <Boton size="sm" variante="ghost" icono={<FileDown size={14} />} onClick={() => descargar(f)}>
           PDF
         </Boton>
       ),

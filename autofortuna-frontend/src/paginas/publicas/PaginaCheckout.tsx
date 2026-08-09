@@ -9,6 +9,10 @@ import { useNotificaciones } from '../../componentes/ui/Notificacion';
 import { formatearMoneda, calcularIva } from '../../utilidades/formato';
 import { sorteoActivo } from '../../datos/datosSimulados';
 import { RUTAS } from '../../constantes/rutas';
+import {
+  filtrarSoloLetras, formatearNumeroTarjeta, esNombreValido,
+  esNumeroTarjetaValido, esVencimientoValido, esCvvValido,
+} from '../../utilidades/validaciones';
 import clsx from 'clsx';
 
 type Metodo = 'tarjeta_credito' | 'tarjeta_debito' | 'deuna';
@@ -23,12 +27,37 @@ export function PaginaCheckout() {
   const [cargando, setCargando] = useState(false);
   const [completado, setCompletado] = useState(false);
 
+  const [numeroTarjeta, setNumeroTarjeta] = useState('');
+  const [vencimiento, setVencimiento] = useState('');
+  const [cvv, setCvv] = useState('');
+  const [nombreTarjeta, setNombreTarjeta] = useState('');
+  const [errores, setErrores] = useState<Record<string, string>>({});
+
   const subtotal = state.precio;
   const iva = calcularIva(subtotal);
   const total = subtotal + iva;
 
   function finalizarCompra(e: React.FormEvent) {
     e.preventDefault();
+
+    if (metodo === 'deuna') {
+      procesarPago();
+      return;
+    }
+
+    const nuevosErrores: Record<string, string> = {};
+    if (!esNumeroTarjetaValido(numeroTarjeta)) nuevosErrores.numeroTarjeta = 'Ingresa un número de tarjeta válido (13 a 16 dígitos)';
+    if (!esVencimientoValido(vencimiento)) nuevosErrores.vencimiento = 'Formato inválido, usa MM/AA';
+    if (!esCvvValido(cvv)) nuevosErrores.cvv = 'El CVV debe tener 3 o 4 dígitos';
+    if (!esNombreValido(nombreTarjeta)) nuevosErrores.nombreTarjeta = 'Solo se permiten letras';
+
+    setErrores(nuevosErrores);
+    if (Object.keys(nuevosErrores).length > 0) return;
+
+    procesarPago();
+  }
+
+  function procesarPago() {
     setCargando(true);
     setTimeout(() => {
       setCargando(false);
@@ -87,12 +116,49 @@ export function PaginaCheckout() {
 
             {metodo !== 'deuna' ? (
               <div className="mt-5 flex flex-col gap-4">
-                <CampoTexto label="Número de tarjeta" placeholder="4242 4242 4242 4242" required maxLength={19} />
+                <CampoTexto
+                  label="Número de tarjeta"
+                  placeholder="4242 4242 4242 4242"
+                  required
+                  maxLength={19}
+                  inputMode="numeric"
+                  value={numeroTarjeta}
+                  onChange={(e) => setNumeroTarjeta(formatearNumeroTarjeta(e.target.value))}
+                  error={errores.numeroTarjeta}
+                />
                 <div className="grid grid-cols-2 gap-4">
-                  <CampoTexto label="Vencimiento" placeholder="MM/AA" required />
-                  <CampoTexto label="CVV" placeholder="123" required maxLength={4} />
+                  <CampoTexto
+                    label="Vencimiento"
+                    placeholder="MM/AA"
+                    required
+                    maxLength={5}
+                    value={vencimiento}
+                    onChange={(e) => {
+                      let v = e.target.value.replace(/[^0-9]/g, '').slice(0, 4);
+                      if (v.length >= 3) v = `${v.slice(0, 2)}/${v.slice(2)}`;
+                      setVencimiento(v);
+                    }}
+                    error={errores.vencimiento}
+                  />
+                  <CampoTexto
+                    label="CVV"
+                    placeholder="123"
+                    required
+                    maxLength={4}
+                    inputMode="numeric"
+                    value={cvv}
+                    onChange={(e) => setCvv(e.target.value.replace(/[^0-9]/g, ''))}
+                    error={errores.cvv}
+                  />
                 </div>
-                <CampoTexto label="Nombre en la tarjeta" placeholder="Como aparece en la tarjeta" required />
+                <CampoTexto
+                  label="Nombre en la tarjeta"
+                  placeholder="Como aparece en la tarjeta"
+                  required
+                  value={nombreTarjeta}
+                  onChange={(e) => setNombreTarjeta(filtrarSoloLetras(e.target.value))}
+                  error={errores.nombreTarjeta}
+                />
               </div>
             ) : (
               <div className="mt-5 rounded-[var(--radius-af-sm)] border border-white/10 bg-[var(--color-negro-soft)] p-4 text-sm text-white/60">

@@ -7,6 +7,7 @@ import { Boton } from '../../componentes/ui/Boton';
 import { useNotificaciones } from '../../componentes/ui/Notificacion';
 import { RUTAS } from '../../constantes/rutas';
 import { usuariosSimulados } from '../../datos/datosSimulados';
+import { esCorreoValido } from '../../utilidades/validaciones';
 
 export function PaginaIniciarSesion() {
   const navigate = useNavigate();
@@ -14,9 +15,16 @@ export function PaginaIniciarSesion() {
   const [cargando, setCargando] = useState(false);
   const [recordar, setRecordar] = useState(false);
   const [correo, setCorreo] = useState('');
+  const [errorCorreo, setErrorCorreo] = useState('');
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+
+    if (!esCorreoValido(correo)) {
+      setErrorCorreo('Ingresa un correo válido (debe contener "@")');
+      return;
+    }
+    setErrorCorreo('');
     setCargando(true);
 
     setTimeout(() => {
@@ -35,6 +43,7 @@ export function PaginaIniciarSesion() {
 
   function autocompletar(email: string) {
     setCorreo(email);
+    setErrorCorreo('');
   }
 
   return (
@@ -47,6 +56,7 @@ export function PaginaIniciarSesion() {
           required
           value={correo}
           onChange={(e) => setCorreo(e.target.value)}
+          error={errorCorreo}
         />
         <CampoTexto label="Contraseña" type="password" placeholder="••••••••" required />
 
